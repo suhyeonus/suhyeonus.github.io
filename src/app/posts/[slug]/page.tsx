@@ -1,9 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug } from "@/lib/api";
-import { CMS_NAME } from "@/lib/constants";
+import { SITE } from "@/lib/site";
 import markdownToHtml from "@/lib/markdownToHtml";
-import Alert from "@/app/_components/alert";
 import Container from "@/app/_components/container";
 import { PostBody } from "@/app/_components/post-body";
 import { PostHeader } from "@/app/_components/post-header";
@@ -20,7 +19,6 @@ export default async function Post(props: Params) {
 
   return (
     <main>
-      <Alert preview={post.preview} />
       <Container>
         <article className="mt-16 mb-32">
           <PostHeader
@@ -50,12 +48,16 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     return notFound();
   }
 
-  const title = `${post.title} | Next.js Blog Example with ${CMS_NAME}`;
-
   return {
-    title,
+    title: post.title,
+    description: post.excerpt,
     openGraph: {
-      title,
+      type: "article",
+      siteName: SITE.name,
+      url: `/posts/${post.slug}/`,
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date,
       images: [post.ogImage.url],
     },
   };

@@ -13,3 +13,9 @@ export const PROFILE = {
     { label: "Email", href: EMAIL_URL },
   ],
 };
+
+export const SITE = {
+  name: PROFILE.name,
+  description: PROFILE.bio,
+  url: "https://suhyeonus.github.io",
+};

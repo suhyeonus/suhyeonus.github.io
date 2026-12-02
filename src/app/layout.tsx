@@ -1,4 +1,4 @@
-import { CMS_NAME, HOME_OG_IMAGE_URL } from "@/lib/constants";
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Noto_Serif_KR } from "next/font/google";
 import cn from "classnames";
@@ -14,10 +14,15 @@ const display = Noto_Serif_KR({
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: `Next.js Blog Example with ${CMS_NAME}`,
-  description: `A statically generated blog example using Next.js and ${CMS_NAME}.`,
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.name, template: `%s | ${SITE.name}` },
+  description: SITE.description,
   openGraph: {
-    images: [HOME_OG_IMAGE_URL],
+    type: "website",
+    siteName: SITE.name,
+    title: SITE.name,
+    description: SITE.description,
+    url: "/",
   },
 };
 
@@ -59,7 +64,6 @@ export default function RootLayout({
           content="/favicon/browserconfig.xml"
         />
         <meta name="theme-color" content="#FFFFE3" />
-        <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       </head>
       <body
         className={cn(

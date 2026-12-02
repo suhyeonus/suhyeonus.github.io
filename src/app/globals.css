@@ -1,3 +1,27 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Ink wash design tokens (RGB channels, so Tailwind alpha modifiers work).
+ * Palette: #4A4A4A · #CBCBCB · #FFFFE3 · #6D8196
+ * Components use the semantic names (bg-bg, text-fg, border-line, …), not the palette values.
+ * muted/accent reach only ~4:1 on the light bg: use them for large text, lines and fills, not body copy.
+ */
+:root {
+  --color-bg: 255 255 227; /* #FFFFE3 */
+  --color-surface: 255 255 245; /* #FFFFF5 */
+  --color-fg: 74 74 74; /* #4A4A4A */
+  --color-muted: 109 129 150; /* #6D8196 */
+  --color-line: 203 203 203; /* #CBCBCB */
+  --color-accent: 109 129 150; /* #6D8196 */
+}
+
+.dark {
+  --color-bg: 46 46 46; /* #2E2E2E */
+  --color-surface: 74 74 74; /* #4A4A4A */
+  --color-fg: 255 255 227; /* #FFFFE3 */
+  --color-muted: 203 203 203; /* #CBCBCB */
+  --color-line: 97 109 120; /* #616D78 */
+  --color-accent: 143 163 184; /* #8FA3B8 */
+}

@@ -26,6 +26,8 @@ export function getPostBySlug(slug: string) {
 
   return {
     ...data,
+    coverImage: data.coverImage ?? `/assets/blog/${realSlug}/cover.webp`,
+    ogImage: data.ogImage ?? { url: `/assets/blog/${realSlug}/og.jpg` },
     slug: realSlug,
     content,
     readingMinutes: getReadingMinutes(content),

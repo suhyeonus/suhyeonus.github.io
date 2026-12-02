@@ -1,6 +1,7 @@
 import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import {
+  Chiron_Hei_HK,
   JetBrains_Mono,
   Noto_Sans_KR,
   Noto_Serif_KR,
@@ -10,7 +11,8 @@ import { Gnb } from "./_components/gnb";
 
 import "./globals.css";
 
-const sans = Noto_Sans_KR({ subsets: ["latin"] });
+const sans = Noto_Sans_KR({ subsets: ["latin"], variable: "--font-sans" });
+const title = Chiron_Hei_HK({ subsets: ["latin"], variable: "--font-title" });
 const display = Noto_Serif_KR({
   subsets: ["latin"],
   variable: "--font-display",
@@ -72,6 +74,8 @@ export default function RootLayout({
       <body
         className={cn(
           sans.className,
+          sans.variable,
+          title.variable,
           display.variable,
           mono.variable,
           "bg-bg text-fg",

@@ -40,7 +40,7 @@ export function PostCard({
       )}
       <h3
         className={cn(
-          "font-bold leading-snug tracking-tight",
+          "font-title font-bold leading-snug tracking-tight",
           showMeta ? "mt-2" : "mt-3",
           titleSize[size],
         )}

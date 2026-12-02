@@ -9,7 +9,7 @@ type Props = {
 function Heading({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className="mb-6">
-      <h2 className="text-4xl font-bold tracking-tight">{title}</h2>
+      <h2 className="text-4xl font-bold tracking-tight md:text-6xl">{title}</h2>
       <p className="mt-1 text-muted">{subtitle}</p>
     </div>
   );
@@ -29,7 +29,7 @@ export function HomePosts({ posts }: Props) {
       </div>
       {discover.length > 0 && (
         <div className="mt-16 lg:mt-0 lg:pl-10">
-          <Heading title="Discover" subtitle="More from the blog" />
+          <Heading title="More Stories" subtitle="More from the blog" />
           <div className="grid grid-cols-2 gap-x-5 gap-y-8">
             {discover.map((post, i) => (
               <div key={post.slug} className={i >= 2 ? "hidden md:block" : ""}>

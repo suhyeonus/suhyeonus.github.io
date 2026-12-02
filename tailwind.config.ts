@@ -25,6 +25,7 @@ const config: Config = {
         paper: "rgb(var(--color-paper) / <alpha-value>)",
       },
       fontFamily: {
+        title: ["var(--font-title)", "var(--font-sans)", "sans-serif"],
         display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },

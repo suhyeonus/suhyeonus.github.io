@@ -3,7 +3,7 @@ import { CMS_NAME, HOME_OG_IMAGE_URL } from "@/lib/constants";
 import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import cn from "classnames";
-import { ThemeSwitcher } from "./_components/theme-switcher";
+import { Gnb } from "./_components/gnb";
 
 import "./globals.css";
 
@@ -67,8 +67,8 @@ export default function RootLayout({
           "bg-bg text-fg",
         )}
       >
-        <ThemeSwitcher />
-        <div className="min-h-screen">{children}</div>
+        <Gnb />
+        <div className="min-h-screen pt-14">{children}</div>
         <Footer />
       </body>
     </html>

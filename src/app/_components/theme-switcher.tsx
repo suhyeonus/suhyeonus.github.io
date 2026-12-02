@@ -88,7 +88,11 @@ const Switch = () => {
       suppressHydrationWarning
       className={styles.switch}
       onClick={handleModeSwitch}
-    />
+      aria-label="Switch color theme"
+    >
+      Theme[
+      <span className={styles.mode} />]
+    </button>
   );
 };
 

@@ -1,14 +1,17 @@
 import Footer from "@/app/_components/footer";
 import { CMS_NAME, HOME_OG_IMAGE_URL } from "@/lib/constants";
 import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Serif_KR } from "next/font/google";
 import cn from "classnames";
 import { Gnb } from "./_components/gnb";
 
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
+const display = Noto_Serif_KR({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {

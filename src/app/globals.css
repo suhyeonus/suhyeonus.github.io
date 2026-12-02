@@ -15,6 +15,9 @@
   --color-muted: 109 129 150; /* #6D8196 */
   --color-line: 203 203 203; /* #CBCBCB */
   --color-accent: 109 129 150; /* #6D8196 */
+  --shadow: 40 40 30;
+  --color-ink: 74 74 74; /* #4A4A4A */
+  --color-paper: 235 232 222;
 }
 
 .dark {
@@ -24,4 +27,195 @@
   --color-muted: 203 203 203; /* #CBCBCB */
   --color-line: 97 109 120; /* #616D78 */
   --color-accent: 143 163 184; /* #8FA3B8 */
+  --shadow: 0 0 0;
+}
+
+.on-paper {
+  --color-fg: var(--color-ink);
+  --color-bg: var(--color-paper);
+}
+
+@layer components {
+  .btn-pill {
+    @apply inline-block rounded-full border border-fg px-3 py-1 font-mono text-xs uppercase tracking-wider text-fg transition-colors duration-200;
+  }
+  .btn-pill:hover,
+  .btn-pill:focus-visible {
+    @apply bg-fg text-bg;
+  }
+  .btn-pill:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+.lanyard-drop {
+  animation: lanyard-drop 2.4s both;
+  filter: drop-shadow(1px 2px 2px rgb(var(--shadow) / 0.18))
+    drop-shadow(14px 22px 22px rgb(var(--shadow) / 0.22));
+}
+
+.lanyard-card {
+  animation: lanyard-card 2.4s both;
+}
+
+/* 
+Keyframes:
+- lanyard-drop: Strap falls, then a small damped swing from the top.
+- lanyard-card: Card turns on the ring, settling with the strap.
+*/
+@keyframes lanyard-drop {
+  0% {
+    transform: translateY(-115%);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.75);
+  }
+  30% {
+    transform: rotate(0.00deg);
+    animation-timing-function: linear;
+  }
+  34.38% {
+    transform: rotate(1.13deg);
+    animation-timing-function: linear;
+  }
+  38.75% {
+    transform: rotate(1.47deg);
+    animation-timing-function: linear;
+  }
+  43.12% {
+    transform: rotate(1.21deg);
+    animation-timing-function: linear;
+  }
+  47.5% {
+    transform: rotate(0.68deg);
+    animation-timing-function: linear;
+  }
+  51.88% {
+    transform: rotate(0.14deg);
+    animation-timing-function: linear;
+  }
+  56.25% {
+    transform: rotate(-0.22deg);
+    animation-timing-function: linear;
+  }
+  60.62% {
+    transform: rotate(-0.36deg);
+    animation-timing-function: linear;
+  }
+  65% {
+    transform: rotate(-0.32deg);
+    animation-timing-function: linear;
+  }
+  69.38% {
+    transform: rotate(-0.20deg);
+    animation-timing-function: linear;
+  }
+  73.75% {
+    transform: rotate(-0.07deg);
+    animation-timing-function: linear;
+  }
+  78.12% {
+    transform: rotate(0.02deg);
+    animation-timing-function: linear;
+  }
+  82.5% {
+    transform: rotate(0.06deg);
+    animation-timing-function: linear;
+  }
+  86.88% {
+    transform: rotate(0.06deg);
+    animation-timing-function: linear;
+  }
+  91.25% {
+    transform: rotate(0.03deg);
+    animation-timing-function: linear;
+  }
+  95.62% {
+    transform: rotate(0.01deg);
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: rotate(0.00deg);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes lanyard-card {
+  0% {
+    transform: perspective(1200px) rotateY(15deg);
+    animation-timing-function: ease-out;
+  }
+  30% {
+    transform: perspective(1200px) rotateY(10.00deg) rotate(-1.17deg);
+    animation-timing-function: linear;
+  }
+  34.38% {
+    transform: perspective(1200px) rotateY(6.82deg) rotate(-0.36deg);
+    animation-timing-function: linear;
+  }
+  38.75% {
+    transform: perspective(1200px) rotateY(3.31deg) rotate(0.26deg);
+    animation-timing-function: linear;
+  }
+  43.12% {
+    transform: perspective(1200px) rotateY(0.45deg) rotate(0.56deg);
+    animation-timing-function: linear;
+  }
+  47.5% {
+    transform: perspective(1200px) rotateY(-1.34deg) rotate(0.58deg);
+    animation-timing-function: linear;
+  }
+  51.88% {
+    transform: perspective(1200px) rotateY(-2.06deg) rotate(0.40deg);
+    animation-timing-function: linear;
+  }
+  56.25% {
+    transform: perspective(1200px) rotateY(-1.97deg) rotate(0.17deg);
+    animation-timing-function: linear;
+  }
+  60.62% {
+    transform: perspective(1200px) rotateY(-1.45deg) rotate(-0.02deg);
+    animation-timing-function: linear;
+  }
+  65% {
+    transform: perspective(1200px) rotateY(-0.80deg) rotate(-0.13deg);
+    animation-timing-function: linear;
+  }
+  69.38% {
+    transform: perspective(1200px) rotateY(-0.24deg) rotate(-0.15deg);
+    animation-timing-function: linear;
+  }
+  73.75% {
+    transform: perspective(1200px) rotateY(0.12deg) rotate(-0.11deg);
+    animation-timing-function: linear;
+  }
+  78.12% {
+    transform: perspective(1200px) rotateY(0.27deg) rotate(-0.05deg);
+    animation-timing-function: linear;
+  }
+  82.5% {
+    transform: perspective(1200px) rotateY(0.27deg) rotate(-0.01deg);
+    animation-timing-function: linear;
+  }
+  86.88% {
+    transform: perspective(1200px) rotateY(0.19deg) rotate(0.02deg);
+    animation-timing-function: linear;
+  }
+  91.25% {
+    transform: perspective(1200px) rotateY(0.10deg) rotate(0.02deg);
+    animation-timing-function: linear;
+  }
+  95.62% {
+    transform: perspective(1200px) rotateY(0.03deg) rotate(0.01deg);
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: perspective(1200px) rotateY(0.00deg) rotate(0.00deg);
+    animation-timing-function: linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanyard-drop,
+  .lanyard-card {
+    animation: none;
+  }
 }

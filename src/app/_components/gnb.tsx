@@ -27,7 +27,7 @@ export function Gnb() {
             >
               GitHub
             </a>
-            // TODO: Add Contact Page
+            {/* TODO: Add Contact Page */}
             <ThemeSwitcher />
           </div>
         </nav>

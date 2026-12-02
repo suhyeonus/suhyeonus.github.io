@@ -11,7 +11,7 @@ const links = PROFILE.links.filter((link) => link.href);
 
 export function LanyardBadge() {
   return (
-    <div className="lanyard-drop relative mt-[calc(var(--card-top)-43.98rem)] w-[17rem] origin-[50%_calc(43.98rem-var(--card-top))] [--card-top:max(14rem,25svh)]">
+    <div className="lanyard-drop relative mt-[calc(var(--card-top)-43.98rem)] w-[17rem] origin-[50%_calc(43.98rem-var(--card-top))] [--card-top:14.25rem] md:[--card-top:max(14rem,25svh)]">
       <Image
         {...IMAGE}
         alt={`ID badge on a lanyard: ${PROFILE.name}, ${PROFILE.role}. ${PROFILE.bio}`}

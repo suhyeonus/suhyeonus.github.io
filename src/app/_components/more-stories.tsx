@@ -18,6 +18,7 @@ export function MoreStories({ posts }: Props) {
             title={post.title}
             coverImage={post.coverImage}
             date={post.date}
+            readingMinutes={post.readingMinutes}
             slug={post.slug}
             excerpt={post.excerpt}
           />

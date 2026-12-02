@@ -8,5 +8,6 @@ export type Post = {
     url: string;
   };
   content: string;
+  readingMinutes: number;
   preview?: boolean;
 };

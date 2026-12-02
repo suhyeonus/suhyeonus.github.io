@@ -20,6 +20,7 @@ export default function Index() {
           title={heroPost.title}
           coverImage={heroPost.coverImage}
           date={heroPost.date}
+          readingMinutes={heroPost.readingMinutes}
           slug={heroPost.slug}
           excerpt={heroPost.excerpt}
         />

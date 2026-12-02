@@ -1,11 +1,12 @@
 import Link from "next/link";
 import CoverImage from "./cover-image";
-import DateFormatter from "./date-formatter";
+import { PostMeta } from "./post-meta";
 
 type Props = {
   title: string;
   coverImage: string;
   date: string;
+  readingMinutes: number;
   excerpt: string;
   slug: string;
 };
@@ -14,6 +15,7 @@ export function PostPreview({
   title,
   coverImage,
   date,
+  readingMinutes,
   excerpt,
   slug,
 }: Props) {
@@ -27,9 +29,11 @@ export function PostPreview({
           {title}
         </Link>
       </h3>
-      <div className="text-lg mb-4 text-muted">
-        <DateFormatter dateString={date} />
-      </div>
+      <PostMeta
+        date={date}
+        readingMinutes={readingMinutes}
+        className="text-lg mb-4 text-muted"
+      />
       <p className="text-lg leading-relaxed">{excerpt}</p>
     </div>
   );

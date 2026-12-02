@@ -5,6 +5,15 @@ import { join } from "path";
 
 const postsDirectory = join(process.cwd(), "_posts");
 
+const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g;
+
+// ~200 words per minute for spaced scripts, ~500 characters per minute for CJK.
+function getReadingMinutes(content: string) {
+  const cjkChars = content.match(CJK)?.length ?? 0;
+  const words = content.replace(CJK, " ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200 + cjkChars / 500));
+}
+
 export function getPostSlugs() {
   return fs.readdirSync(postsDirectory);
 }
@@ -15,7 +24,12 @@ export function getPostBySlug(slug: string) {
   const fileContents = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(fileContents);
 
-  return { ...data, slug: realSlug, content } as Post;
+  return {
+    ...data,
+    slug: realSlug,
+    content,
+    readingMinutes: getReadingMinutes(content),
+  } as Post;
 }
 
 export function getAllPosts(): Post[] {

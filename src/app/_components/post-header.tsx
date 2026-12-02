@@ -1,14 +1,20 @@
 import CoverImage from "./cover-image";
-import DateFormatter from "./date-formatter";
+import { PostMeta } from "./post-meta";
 import { PostTitle } from "@/app/_components/post-title";
 
 type Props = {
   title: string;
   coverImage: string;
   date: string;
+  readingMinutes: number;
 };
 
-export function PostHeader({ title, coverImage, date }: Props) {
+export function PostHeader({
+  title,
+  coverImage,
+  date,
+  readingMinutes,
+}: Props) {
   return (
     <>
       <PostTitle>{title}</PostTitle>
@@ -16,9 +22,11 @@ export function PostHeader({ title, coverImage, date }: Props) {
         <CoverImage title={title} src={coverImage} />
       </div>
       <div className="max-w-2xl mx-auto">
-        <div className="mb-6 text-lg">
-          <DateFormatter dateString={date} />
-        </div>
+        <PostMeta
+          date={date}
+          readingMinutes={readingMinutes}
+          className="mb-6 text-lg text-muted"
+        />
       </div>
     </>
   );

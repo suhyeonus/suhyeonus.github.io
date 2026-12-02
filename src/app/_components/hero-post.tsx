@@ -1,11 +1,12 @@
 import CoverImage from "@/app/_components/cover-image";
 import Link from "next/link";
-import DateFormatter from "./date-formatter";
+import { PostMeta } from "./post-meta";
 
 type Props = {
   title: string;
   coverImage: string;
   date: string;
+  readingMinutes: number;
   excerpt: string;
   slug: string;
 };
@@ -14,6 +15,7 @@ export function HeroPost({
   title,
   coverImage,
   date,
+  readingMinutes,
   excerpt,
   slug,
 }: Props) {
@@ -29,9 +31,11 @@ export function HeroPost({
               {title}
             </Link>
           </h3>
-          <div className="mb-4 md:mb-0 text-lg text-muted">
-            <DateFormatter dateString={date} />
-          </div>
+          <PostMeta
+            date={date}
+            readingMinutes={readingMinutes}
+            className="mb-4 md:mb-0 text-lg text-muted"
+          />
         </div>
         <div>
           <p className="text-lg leading-relaxed mb-4">{excerpt}</p>

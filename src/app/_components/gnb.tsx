@@ -16,8 +16,8 @@ export function Gnb() {
             {PROFILE.name.replace(" ", ".")}
           </Link>
           <div className="flex items-center gap-5 md:gap-10">
-            <Link href="/#posts" className={linkClass}>
-              Blog
+            <Link href="/posts" className={linkClass}>
+              Posts
             </Link>
             <a
               href={GITHUB_URL}

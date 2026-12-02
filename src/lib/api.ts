@@ -40,3 +40,17 @@ export function getAllPosts(): Post[] {
     .sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
   return posts;
 }
+
+export const POSTS_PER_PAGE = 9;
+
+export function getPostsPage(page: number) {
+  const allPosts = getAllPosts();
+  const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+  const start = (page - 1) * POSTS_PER_PAGE;
+
+  return {
+    posts: allPosts.slice(start, start + POSTS_PER_PAGE),
+    page,
+    totalPages,
+  };
+}

@@ -48,6 +48,33 @@
   }
 }
 
+.posts-grid > * {
+  position: relative;
+}
+.posts-grid > *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2rem;
+  display: none;
+  width: 1px;
+  background: rgb(var(--color-line));
+}
+@media (min-width: 768px) {
+  .posts-grid > *:not(:nth-child(2n + 1))::before {
+    display: block;
+  }
+}
+@media (min-width: 1024px) {
+  .posts-grid > *::before {
+    display: block;
+  }
+  .posts-grid > *:nth-child(3n + 1)::before {
+    display: none;
+  }
+}
+
 .lanyard-drop {
   animation: lanyard-drop 2.4s both;
   filter: drop-shadow(1px 2px 2px rgb(var(--shadow) / 0.18))

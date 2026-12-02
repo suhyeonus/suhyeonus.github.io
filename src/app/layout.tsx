@@ -1,12 +1,16 @@
 import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Noto_Serif_KR } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Noto_Sans_KR,
+  Noto_Serif_KR,
+} from "next/font/google";
 import cn from "classnames";
 import { Gnb } from "./_components/gnb";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = Noto_Sans_KR({ subsets: ["latin"] });
 const display = Noto_Serif_KR({
   subsets: ["latin"],
   variable: "--font-display",
@@ -67,7 +71,7 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          inter.className,
+          sans.className,
           display.variable,
           mono.variable,
           "bg-bg text-fg",

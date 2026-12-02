@@ -15,6 +15,7 @@ export default function Index() {
     <main>
       <Hero />
       <Container>
+        <div id="posts" className="scroll-mt-14 pt-16 md:pt-24" />
         <HeroPost
           title={heroPost.title}
           coverImage={heroPost.coverImage}

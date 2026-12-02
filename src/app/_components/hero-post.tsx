@@ -28,12 +28,12 @@ export function HeroPost({
       </div>
       <div className="md:grid md:grid-cols-2 md:gap-x-16 lg:gap-x-8 mb-20 md:mb-28">
         <div>
-          <h3 className="mb-4 text-4xl lg:text-5xl leading-tight">
-            <Link href={`/posts/${slug}`} className="hover:underline">
+          <h3 className="mb-4 font-display text-4xl lg:text-5xl leading-tight">
+            <Link href={`/posts/${slug}`} className="transition-colors duration-200 hover:text-accent hover:underline">
               {title}
             </Link>
           </h3>
-          <div className="mb-4 md:mb-0 text-lg">
+          <div className="mb-4 md:mb-0 text-lg text-muted">
             <DateFormatter dateString={date} />
           </div>
         </div>

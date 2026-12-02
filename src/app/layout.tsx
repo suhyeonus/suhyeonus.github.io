@@ -1,4 +1,3 @@
-import Footer from "@/app/_components/footer";
 import { CMS_NAME, HOME_OG_IMAGE_URL } from "@/lib/constants";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Noto_Serif_KR } from "next/font/google";
@@ -72,7 +71,6 @@ export default function RootLayout({
       >
         <Gnb />
         <div className="min-h-screen pt-14">{children}</div>
-        <Footer />
       </body>
     </html>
   );

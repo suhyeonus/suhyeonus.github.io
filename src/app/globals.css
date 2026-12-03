@@ -39,6 +39,9 @@
   .btn-pill {
     @apply inline-block rounded-full border border-fg px-3 py-1 font-mono text-xs uppercase tracking-wider text-fg transition-colors duration-200;
   }
+  .btn-pill-sm {
+    @apply px-2 text-[10px];
+  }
   .btn-pill:hover,
   .btn-pill:focus-visible {
     @apply bg-fg text-bg;
@@ -77,8 +80,8 @@
 
 .lanyard-drop {
   animation: lanyard-drop 2.4s both;
-  filter: drop-shadow(1px 2px 2px rgb(var(--shadow) / 0.18))
-    drop-shadow(14px 22px 22px rgb(var(--shadow) / 0.22));
+  filter: drop-shadow(2px 2px 2px rgb(var(--shadow) / 0.1))
+    drop-shadow(38px 20px 22px rgb(var(--shadow) / 0.13));
 }
 
 .lanyard-card {

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;500;600&display=block"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&display=block"
     />
     <style>
       * {
@@ -18,8 +18,8 @@
         color: #4a4a4a;
         display: flex;
         flex-direction: column;
-        padding: 96px 92px 104px;
-        font-family: "Noto Serif KR", serif;
+        padding: 96px 92px 0;
+        font-family: "Google Sans Flex", sans-serif;
       }
       .slot {
         align-self: center;
@@ -29,32 +29,51 @@
         background: #cbcbcb;
       }
       .name {
-        margin-top: 150px;
-        font-size: 190px;
+        margin-top: 84px;
+        text-align: right;
+        font-size: 196px;
         font-weight: 500;
         line-height: 0.98;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.03em;
       }
-      .name span {
-        color: #6d8196;
+      .rule {
+        height: 5px;
+        background: #4a4a4a;
       }
-      .role {
-        margin-top: 96px;
-        font: 500 46px "JetBrains Mono", monospace;
-        letter-spacing: 0.08em;
+      .position {
+        display: flex;
+        justify-content: space-between;
+        height: 318px;
+        padding: 30px 0 34px;
+      }
+      .label {
+        font-size: 36px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
         text-transform: uppercase;
       }
-      .bio {
-        margin-top: 34px;
-        font-size: 52px;
-        line-height: 1.4;
+      .role {
+        align-self: flex-end;
+        text-align: right;
+        font-size: 92px;
+        line-height: 1.04;
+        letter-spacing: -0.01em;
+      }
+      .buttons {
+        height: 268px;
       }
     </style>
   </head>
   <body>
     <div class="slot"></div>
-    <p class="name">Suhyeon<br /><span>Jeong</span></p>
-    <p class="role">Frontend Engineer</p>
-    <p class="bio">Building things for the web and writing down what I learn.</p>
+    <p class="name">Suhyeon<br />Jeong</p>
+    <div style="flex: 1"></div>
+    <div class="rule"></div>
+    <div class="position">
+      <p class="label">Position :</p>
+      <p class="role">Frontend<br />Engineer</p>
+    </div>
+    <div class="rule"></div>
+    <div class="buttons"></div>
   </body>
 </html>

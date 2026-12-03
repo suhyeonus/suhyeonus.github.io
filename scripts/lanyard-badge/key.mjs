@@ -12,7 +12,7 @@ if (!input) throw new Error("usage: key.mjs <generated.png> [output.webp]");
 const OUT_WIDTH = 720; // 화면 표시 폭의 약 3배
 const KEY_LO = 24; // green dominance가 이 값을 넘으면 픽셀이 투명해지기 시작
 const KEY_HI = 96; // green dominance가 이 값 이상이면 완전히 배경(투명)으로 간주
-const STRAP_EXTRA = 0.45; // 추가할 끈 길이(원본 높이 대비 비율)
+const STRAP_EXTRA = 0; // 추가할 끈 길이(원본 높이 대비 비율). 끈이 짧게 생성된 경우에만 늘림
 
 const { data: src, info } = await sharp(input)
   .ensureAlpha()
@@ -71,7 +71,7 @@ for (let y = 0; y < H; y++) {
       lastBright = x;
     }
   }
-  if (bright > W * 0.3) {
+  if (bright > W * 0.2) {
     cardT = Math.min(cardT, y);
     cardB = Math.max(cardB, y);
     cardL = Math.min(cardL, firstBright);

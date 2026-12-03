@@ -18,7 +18,7 @@ export function LanyardBadge() {
         priority
         draggable={false}
         style={{ clipPath: `inset(0 0 ${100 - STRAP_END - 0.05}% 0)` }}
-        className="h-auto w-full select-none"
+        className="pointer-events-none h-auto w-full select-none [-webkit-touch-callout:none]"
       />
       <div
         style={{ transformOrigin: `50% ${STRAP_END}%` }}
@@ -30,7 +30,7 @@ export function LanyardBadge() {
           priority
           draggable={false}
           style={{ clipPath: `inset(${STRAP_END}% 0 0 0)` }}
-          className="h-auto w-full select-none"
+          className="pointer-events-none h-auto w-full select-none [-webkit-touch-callout:none]"
         />
         <ul style={BUTTON_AREA} className="on-paper absolute flex justify-end gap-1.5">
           {links.map(({ label, href }) => (

@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import sharp from "sharp";
 
-const SRC_DIR = "assets-src/blog";
+const SRC_DIR = "_posts";
 const OUT_DIR = "public/assets/blog";
 const SOURCE = /^cover\.(png|jpe?g|webp)$/i;
 

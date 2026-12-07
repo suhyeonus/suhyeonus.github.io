@@ -14,14 +14,27 @@ function getReadingMinutes(content: string) {
   return Math.max(1, Math.ceil(words / 200 + cjkChars / 500));
 }
 
+function getPostPath(slug: string) {
+  const folderPath = join(postsDirectory, slug, "index.md");
+  return fs.existsSync(folderPath)
+    ? folderPath
+    : join(postsDirectory, `${slug}.md`);
+}
+
 export function getPostSlugs() {
-  return fs.readdirSync(postsDirectory);
+  return fs
+    .readdirSync(postsDirectory, { withFileTypes: true })
+    .filter((entry) =>
+      entry.isDirectory()
+        ? fs.existsSync(join(postsDirectory, entry.name, "index.md"))
+        : entry.name.endsWith(".md"),
+    )
+    .map((entry) => entry.name.replace(/\.md$/, ""));
 }
 
 export function getPostBySlug(slug: string) {
   const realSlug = slug.replace(/\.md$/, "");
-  const fullPath = join(postsDirectory, `${realSlug}.md`);
-  const fileContents = fs.readFileSync(fullPath, "utf8");
+  const fileContents = fs.readFileSync(getPostPath(realSlug), "utf8");
   const { data, content } = matter(fileContents);
 
   return {
